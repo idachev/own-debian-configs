@@ -20,7 +20,7 @@ On a new Mac, run the installer. Do not copy a plist from git into
 | `com.idachev.worca-ui` | `~/bin/worca_ui_agent.sh install` |
 | `com.idachev.zerotier-watchdog` (LaunchDaemon, root) | `sudo ~/bin/zerotier_watchdog_osx.sh install` |
 | `com.idachev.mac-lid-lock` | `~/bin/mac_lid_lock.sh install` |
-| `com.mony.fixcyr` | Not used: disabled since Karabiner switches the layout (see below) |
+| `com.mony.fixcyr` | No longer used: do not install. Karabiner switches the layout (see below) |
 
 More detail: `readmes/others/sync_laptop_osx.md`,
 `readmes/others/gocryptfs_storage_private_docs_osx.md`,
@@ -205,6 +205,6 @@ with Raycast Settings -> Advanced -> Export, then Import on the new Mac.
 Keep the `.rayconfig` file out of git: it can hold snippets, quicklinks and
 extension preferences.
 
-`~/bin/fix-cyr` is a copy of `~/develop/mentorano/fix-cyr`. It stays for Macs
-without Karabiner (it also has a Globe-key mode). Remove it with
-`~/bin/fix-cyr/uninstall.sh`, not by hand. See `fix-cyr/README.md`.
+`~/bin/fix-cyr` is a copy of `~/develop/mentorano/fix-cyr`. It is no longer
+used (noted 2026-12-01) and stays only for reference. Remove an old install
+with `~/bin/fix-cyr/uninstall.sh`, not by hand. See `fix-cyr/README.md`.
