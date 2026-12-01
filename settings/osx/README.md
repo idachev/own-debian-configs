@@ -199,8 +199,16 @@ On a new Mac:
 8. Press Caps Lock: the menu bar flag changes. `hidutil property --get UserKeyMapping`
    should print `(null)`; a value there is an old remap.
 
-Who holds Secure Input right now (no output means nobody):
-`ioreg -l -w 0 | command grep -o '"kCGSSessionSecureInputPID"=[0-9]*'`.
+Who holds Secure Input right now, with the user of each process (no output
+means nobody):
+
+```bash
+ioreg -l -w 0 | command grep -o '"kCGSSessionSecureInputPID"=[0-9]*' | command cut -d= -f2 | sort -u |
+  while read -r p; do ps -o pid=,user=,comm= -p "$p"; done
+```
+
+`ioreg` lists all login sessions. A process of another user, for example a
+`SecurityAgent` left in a second account, does not hold it in your session.
 
 The `` ` `` key as Hyper does nothing by itself. Raycast holds the
 Hyper+key hotkeys that open Supacode and the other apps. Raycast keeps its
