@@ -185,11 +185,18 @@ On a new Mac:
    Sources. The rule matches the input source IDs exactly. Check with
    `defaults read com.apple.HIToolbox AppleEnabledInputSources`.
 5. Keyboard -> Input Sources -> turn off "Use Caps Lock to switch...".
-6. If an older `fix-cyr` setup left the agent running, stop it and keep it off at login:
+6. Keyboard -> Input Sources -> turn off "Automatically switch to a document's
+   input source". With it on, an Open/Save dialog (for example New Folder in a
+   Supacode folder picker) puts the layout back to Bulgarian right after a
+   switch to U.S., even from the menu bar. Seen on macOS 27.0.1. With it off,
+   there is one layout for all apps. Check that
+   `defaults read com.apple.HIToolbox AppleGlobalTextInputProperties` shows
+   `TextInputGlobalPropertyPerContextInput = 0`.
+7. If an older `fix-cyr` setup left the agent running, stop it and keep it off at login:
    `launchctl bootout gui/$(id -u)/com.mony.fixcyr` and
    `launchctl disable gui/$(id -u)/com.mony.fixcyr`. Check that
    `launchctl print-disabled gui/$(id -u)` shows `"com.mony.fixcyr" => disabled`.
-7. Press Caps Lock: the menu bar flag changes. `hidutil property --get UserKeyMapping`
+8. Press Caps Lock: the menu bar flag changes. `hidutil property --get UserKeyMapping`
    should print `(null)`; a value there is an old remap.
 
 Who holds Secure Input right now (no output means nobody):
