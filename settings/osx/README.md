@@ -169,7 +169,7 @@ keyboard at a lower level, so the rule keeps working there.
 `home/create_links` links `~/.config/karabiner` to
 `~/bin/settings/osx/home/config/karabiner`. Karabiner supports a symlinked
 directory, not a symlinked `karabiner.json`. Only `karabiner.json` is in git;
-`automatic_backups`, the old `fix-cyr` backups and `assets` stay local.
+`automatic_backups` and `assets` stay local.
 `karabiner.json` holds the Caps Lock rule, the `` ` `` key as Hyper, and
 `keyboard_type_v2 = iso`. Change the keyboard type on a Mac with an ANSI
 keyboard. Karabiner reloads the file by itself after `git pull`; no restart.
@@ -185,13 +185,11 @@ On a new Mac:
    Sources. The rule matches the input source IDs exactly. Check with
    `defaults read com.apple.HIToolbox AppleEnabledInputSources`.
 5. Keyboard -> Input Sources -> turn off "Use Caps Lock to switch...".
-6. Do not run `~/bin/fix-cyr/install.sh --capslock`: it puts
-   `caps_lock -> f18` back into `karabiner.json` and starts the agent.
-7. If an older setup left the agent running, stop it and keep it off at login:
+6. If an older `fix-cyr` setup left the agent running, stop it and keep it off at login:
    `launchctl bootout gui/$(id -u)/com.mony.fixcyr` and
    `launchctl disable gui/$(id -u)/com.mony.fixcyr`. Check that
    `launchctl print-disabled gui/$(id -u)` shows `"com.mony.fixcyr" => disabled`.
-8. Press Caps Lock: the menu bar flag changes. `hidutil property --get UserKeyMapping`
+7. Press Caps Lock: the menu bar flag changes. `hidutil property --get UserKeyMapping`
    should print `(null)`; a value there is an old remap.
 
 Who holds Secure Input right now (no output means nobody):
@@ -205,6 +203,6 @@ with Raycast Settings -> Advanced -> Export, then Import on the new Mac.
 Keep the `.rayconfig` file out of git: it can hold snippets, quicklinks and
 extension preferences.
 
-`~/bin/fix-cyr` is a copy of `~/develop/mentorano/fix-cyr`. It is no longer
-used (noted 2026-12-01) and stays only for reference. Remove an old install
-with `~/bin/fix-cyr/uninstall.sh`, not by hand. See `fix-cyr/README.md`.
+`fix-cyr` is no longer used and was removed from `~/bin` on 2026-12-01. Its
+own repository is `~/develop/mentorano/fix-cyr`; use `uninstall.sh` from there
+to remove an old install.
