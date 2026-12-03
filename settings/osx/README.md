@@ -20,6 +20,7 @@ On a new Mac, run the installer. Do not copy a plist from git into
 | `com.idachev.worca-ui` | `~/bin/worca_ui_agent.sh install` |
 | `com.idachev.zerotier-watchdog` (LaunchDaemon, root) | `sudo ~/bin/zerotier_watchdog_osx.sh install` |
 | `com.idachev.mac-lid-lock` | `~/bin/mac_lid_lock.sh install` |
+| `com.idachev.battery-alert` | `~/bin/mac_battery_alert.sh install` |
 | `com.mony.fixcyr` | No longer used: do not install. Karabiner switches the layout (see below) |
 
 More detail: `readmes/others/sync_laptop_osx.md`,
@@ -67,6 +68,19 @@ On a new Mac:
    `clang`).
 4. `~/bin/mac_lid_lock.sh status` must exit 0, then close the lid once and
    check for `lid closed, lock` in the log.
+
+## Low battery dialog
+
+`com.idachev.battery-alert` runs `mac_battery_alert.sh run`. It reads
+`pmset -g batt` every 60 s. When the level drops below 60%, it shows a dialog.
+After that, one more dialog comes at each 5% step down (55, 50, 45 ...). A
+dialog comes only on a check where the level is lower than on the check
+before. When the level rises 2% or more above its lowest value, the steps
+start again from 60%. So a weak charger that cannot hold the level still gets
+dialogs. A new dialog closes the one before. The state is kept in
+`~/Library/Application Support/battery-alert/state`. Log:
+`~/Library/Logs/battery-alert.log`. Check with `mac_battery_alert.sh status`.
+`mac_battery_alert.sh test-dialog` shows one dialog now.
 
 ## ZeroTier watchdog
 
