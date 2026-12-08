@@ -115,7 +115,8 @@ It stops at the first one that connects:
    block)
 2. WiFi radio off/on
 3. restart `NetworkManager`
-4. reload the WiFi driver (`iwlmvm`/`iwlwifi` on Intel)
+4. reload the WiFi driver (`iwlmvm`/`iwlwifi` on Intel), then
+   `nmcli device connect` again if it is still not connected
 
 Before each step it checks the skip conditions again and stops if one now
 holds. Steps 3 and 4 run at most once per 15 minutes. After a reconnect the
@@ -203,7 +204,10 @@ sudo WIFI_WATCHDOG_FIRST_STEP=3 /usr/local/bin/wifi-watchdog.sh
 sudo systemctl start wifi-watchdog.timer
 ```
 
-Expected: `wifi connected via NetworkManager restart`. Steps 3 and 4 then
+Expected: `wifi connected via NetworkManager restart`. For step 4 use
+`WIFI_WATCHDOG_FIRST_STEP=4`; expected `wifi connected via driver reload`.
+On the AX210 the firmware can log `Microcode SW error detected` a few times
+right after the reload. It recovers by itself within about a minute. Steps 3 and 4 then
 stay in cooldown for 15 minutes; `sudo rm /run/wifi-watchdog.heavy` clears it.
 
 ### Log messages

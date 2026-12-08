@@ -162,6 +162,27 @@ step_nm_restart() {
     [ -n "${iface}" ] && wait_connected "${iface}"
 }
 
+# Check /sys/module, not modprobe exit codes: removing iwlmvm also removes
+# iwlwifi, and Ubuntu's iwlwifi remove hook then fails on the missing module.
+unload_driver() {
+    local driver=$1 mod
+    if [ "${driver}" = "iwlwifi" ]; then
+        for mod in iwlmvm iwldvm; do
+            if [ -d "/sys/module/${mod}" ]; then
+                modprobe -r "${mod}" >/dev/null 2>&1 || true
+            fi
+        done
+    fi
+    if [ -d "/sys/module/${driver}" ]; then
+        modprobe -r "${driver}" >/dev/null 2>&1 || true
+    fi
+    if [ -d "/sys/module/${driver}" ]; then
+        log "could not unload ${driver}"
+        return 1
+    fi
+    return 0
+}
+
 step_driver_reload() {
     local iface=$1 driver
     driver=$(wifi_driver "${iface}")
@@ -172,16 +193,22 @@ step_driver_reload() {
     log "step 4: reload driver ${driver}"
     mark_heavy
     echo "${driver}" >"${DRIVER_PENDING_FILE}"
-    if [ "${driver}" = "iwlwifi" ]; then
-        modprobe -r iwlmvm iwlwifi || log "modprobe -r failed"
-    else
-        modprobe -r "${driver}" || log "modprobe -r failed"
-    fi
+    unload_driver "${driver}" || true
     sleep 5
     restore_driver
     sleep 10
     iface=$(find_wifi_iface)
-    [ -n "${iface}" ] && wait_connected "${iface}"
+    if [ -z "${iface}" ]; then
+        return 1
+    fi
+    # Right after a reload the firmware can crash a few times on scan. Wait,
+    # then ask NetworkManager to connect in case autoconnect gave up meanwhile.
+    if wait_connected "${iface}"; then
+        return 0
+    fi
+    log "step 4: not connected yet, nmcli device connect ${iface}"
+    timeout $((WAIT_SECS + 10)) nmcli --wait "${WAIT_SECS}" device connect "${iface}" >/dev/null 2>&1 || true
+    wait_connected "${iface}"
 }
 
 # Radio off and driver unload leave a marker until undone, so an interrupted
