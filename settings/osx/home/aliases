@@ -8,6 +8,12 @@ _bg_app() {
   fi
 }
 
+# True in a shell started by an AI coding agent. Nobody there answers a prompt
+# or presses Ctrl+C, so the interactive aliases below hang or break its commands.
+_agent_shell() {
+  [ -n "${CLAUDECODE:-}" ]
+}
+
 # Normal aliases
 alias c="clear"
 gvim() { _bg_app command gvim -geom 132x42 "$@"; }
@@ -25,10 +31,12 @@ alias gzip='gzip -9'
 alias tarcpz="tar c --use-compress-program=pigz -f"
 alias tarxpz="tar x --use-compress-program=pigz -f"
 
-# Interactive operation...
-alias rm='rm -i'
-alias cp='cp -i'
-alias mv='mv -i'
+# Interactive operation, for people only (see _agent_shell)
+if ! _agent_shell; then
+  alias rm='rm -i'
+  alias cp='cp -i'
+  alias mv='mv -i'
+fi
 
 # Disk/dir utils...
 alias df='df -h'
@@ -133,14 +141,18 @@ if command -v ionice > /dev/null 2>&1; then
   alias in0='ionice -c2 -n0'
 fi
 
-if command -v gtail > /dev/null 2>&1; then
-  alias tail='gtail -f -n +0'
-else
-  alias tail='tail -f -n +0'
-fi
+# Follow and confirm-on-exit aliases, for people only (see _agent_shell):
+# in an agent shell `tail -n 5 f` would follow forever and `exit 3` is a parse error.
+if ! _agent_shell; then
+  if command -v gtail > /dev/null 2>&1; then
+    alias tail='gtail -f -n +0'
+  else
+    alias tail='tail -f -n +0'
+  fi
 
-alias exit-force='"exit"'
-alias exit='echo "Please confirm with(y/n): ";read ans;if [ "$ans" = "y" ];then exit;fi'
+  alias exit-force='"exit"'
+  alias exit='echo "Please confirm with(y/n): ";read ans;if [ "$ans" = "y" ];then exit;fi'
+fi
 
 # Quick working with screens
 alias s1open='screen -d -R -S s1'
