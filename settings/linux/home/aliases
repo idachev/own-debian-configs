@@ -8,6 +8,19 @@ _bg_app() {
   fi
 }
 
+# True in a shell started by an AI coding agent. Nobody there answers a prompt
+# or presses Ctrl+C, so the interactive aliases below hang or break its commands.
+# Markers: Claude Code, Codex CLI, Antigravity (agy). Codex reads .zshrc in a
+# non-interactive snapshot shell that has no CODEX_* variable, so a
+# non-interactive shell counts as an agent shell too.
+_agent_shell() {
+  [ -n "${CLAUDECODE:-}${CODEX_THREAD_ID:-}${CODEX_SANDBOX:-}${ANTIGRAVITY_CONVERSATION_ID:-}" ] && return 0
+  case $- in
+    *i*) return 1 ;;
+    *) return 0 ;;
+  esac
+}
+
 # Normal aliases
 alias f='find |grep'
 alias c="clear"
@@ -27,10 +40,12 @@ alias gzip='gzip -9'
 alias tarcpz="tar c --use-compress-program=pigz -f"
 alias tarxpz="tar x --use-compress-program=pigz -f"
 
-# Interactive operation...
-alias rm='rm -i'
-alias cp='cp -i'
-alias mv='mv -i'
+# Interactive operation, for people only (see _agent_shell)
+if ! _agent_shell; then
+  alias rm='rm -i'
+  alias cp='cp -i'
+  alias mv='mv -i'
+fi
 
 # Disk/dir utils...
 alias df='df -h'
@@ -123,10 +138,14 @@ alias in7='ionice -c2 -n7'
 alias in4='ionice -c2 -n4'
 alias in0='ionice -c2 -n0'
 
-alias tail='tail -f -n +0'
+# Follow and confirm-on-exit aliases, for people only (see _agent_shell):
+# in an agent shell `tail -n 5 f` would follow forever and `exit 3` is a parse error.
+if ! _agent_shell; then
+  alias tail='tail -f -n +0'
 
-alias exit-force='"exit"'
-alias exit='echo "Please confirm with(y/n): ";read ans;if [ "$ans" = "y" ];then exit;fi'
+  alias exit-force='"exit"'
+  alias exit='echo "Please confirm with(y/n): ";read ans;if [ "$ans" = "y" ];then exit;fi'
+fi
 
 # Quick working with screens
 alias s1open='screen -d -R -S s1'
