@@ -10,8 +10,15 @@ _bg_app() {
 
 # True in a shell started by an AI coding agent. Nobody there answers a prompt
 # or presses Ctrl+C, so the interactive aliases below hang or break its commands.
+# Markers: Claude Code, Codex CLI, Antigravity (agy). Codex reads .zshrc in a
+# non-interactive snapshot shell that has no CODEX_* variable, so a
+# non-interactive shell counts as an agent shell too.
 _agent_shell() {
-  [ -n "${CLAUDECODE:-}" ]
+  [ -n "${CLAUDECODE:-}${CODEX_THREAD_ID:-}${CODEX_SANDBOX:-}${ANTIGRAVITY_CONVERSATION_ID:-}" ] && return 0
+  case $- in
+    *i*) return 1 ;;
+    *) return 0 ;;
+  esac
 }
 
 # Normal aliases
