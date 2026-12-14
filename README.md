@@ -118,6 +118,13 @@ shipped with the script.
 
 See `readmes/others/rsync_from.md`.
 
+# Linux LUKS disk on macOS
+
+`luks_mount.sh` is for Linux only. On a Mac `anylinuxfs` opens the same
+disks read-only.
+
+See `readmes/others/luks_disk_on_macos.md`.
+
 # Custom Settings
 
 ## Terminal Profiles
