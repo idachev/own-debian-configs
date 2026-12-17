@@ -139,12 +139,27 @@ alias in4='ionice -c2 -n4'
 alias in0='ionice -c2 -n0'
 
 # Follow and confirm-on-exit aliases, for people only (see _agent_shell):
-# in an agent shell `tail -n 5 f` would follow forever and `exit 3` is a parse error.
+# in an agent shell `tail -n 5 f` would follow forever and `exit 3` would wait for an answer.
 if ! _agent_shell; then
   alias tail='tail -f -n +0'
 
+  # The alias must stay a plain command name: shells expand it inside files
+  # sourced later, and any other form makes `exit 1` there (nvm.sh) a parse error.
+  # For the same reason a subshell exits at once, with its status, and never asks.
+  _confirm_exit() {
+    local last_status=$?
+    if [ "${ZSH_SUBSHELL:-${BASH_SUBSHELL:-0}}" -gt 0 ]; then
+      builtin exit "${1:-$last_status}"
+    fi
+    local ans
+    echo "Please confirm with(y/n): "
+    read -r ans
+    if [ "$ans" = "y" ]; then
+      builtin exit "${1:-0}"
+    fi
+  }
   alias exit-force='"exit"'
-  alias exit='echo "Please confirm with(y/n): ";read ans;if [ "$ans" = "y" ];then exit;fi'
+  alias exit='_confirm_exit'
 fi
 
 # Quick working with screens
