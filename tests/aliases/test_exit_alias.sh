@@ -3,6 +3,8 @@
 # interactive zsh and bash. A file sourced after the aliases must still parse
 # when it contains `exit 1` (nvm.sh does), and a subshell must not ask.
 #
+# Needs bash 4+ first on PATH: macOS /bin/bash 3.2 cannot parse the aliases files.
+#
 # Usage:
 #   ~/bin/tests/aliases/test_exit_alias.sh
 
