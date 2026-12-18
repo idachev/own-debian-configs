@@ -246,7 +246,7 @@ export PATH="$HOME/.grok/bin:$PATH"
 # <<< grok installer <<<
 
 # Added by codebase-memory-mcp install
-export PATH="/Users/idachev/.felan/storage/agent/codebase-memory/bin:$PATH"
+export PATH="$HOME/.felan/storage/agent/codebase-memory/bin:$PATH"
 
 # Under sudo the TERMINFO env var of the terminal app is dropped, so root cannot find xterm-ghostty;
 # fall back to xterm-256color for sudo only

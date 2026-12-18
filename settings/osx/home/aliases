@@ -24,7 +24,8 @@ _agent_shell() {
 # Normal aliases
 alias c="clear"
 gvim() { _bg_app command gvim -geom 132x42 "$@"; }
-hist() { grep "$1" "$HOME/.histfile"; }
+unalias hist 2>/dev/null
+hist() { grep -- "$1" "$HOME/.histfile"; }
 alias irssi="irssi -c irc.freenode.net -n yyz"
 alias psg="ps ax | grep"
 if command -v free > /dev/null 2>&1; then

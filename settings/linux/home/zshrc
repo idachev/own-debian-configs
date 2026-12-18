@@ -81,7 +81,7 @@ _comp_setup+=$'\ntypeset -a userdirs'
 
 ##################################################################
 # Stuff to make my life easier
-zstyle :compinstall filename '/home/idachev/.zshrc'
+zstyle :compinstall filename "$HOME/.zshrc"
 
 # allow approximate
 zstyle ':completion:*' completer _complete _match _approximate
@@ -215,7 +215,7 @@ alias -g S='&> /dev/null &'
 
 zstyle ':completion:*' menu select
 
-export ZSH_CUSTOM="/home/idachev/.oh-my-zsh/custom"
+export ZSH_CUSTOM="$HOME/.oh-my-zsh/custom"
 if [ -f "${ZSH_CUSTOM}/plugins/zsh_codex/zsh_codex.plugin.zsh" ]; then
   source "${ZSH_CUSTOM}/plugins/zsh_codex/zsh_codex.plugin.zsh"
   bindkey '^G' create_completion
@@ -296,7 +296,7 @@ export NVM_DIR="$HOME/.nvm"
 
 # tabtab source for electron-forge package
 # uninstall by removing these lines or running `tabtab uninstall electron-forge`
-[[ -f /home/idachev/.nvm/versions/node/v20.5.1/lib/node_modules/electron-forge/node_modules/tabtab/.completions/electron-forge.zsh ]] && . /home/idachev/.nvm/versions/node/v20.5.1/lib/node_modules/electron-forge/node_modules/tabtab/.completions/electron-forge.zsh
+[[ -f "$HOME/.nvm/versions/node/v20.5.1/lib/node_modules/electron-forge/node_modules/tabtab/.completions/electron-forge.zsh" ]] && . "$HOME/.nvm/versions/node/v20.5.1/lib/node_modules/electron-forge/node_modules/tabtab/.completions/electron-forge.zsh"
 
 ######################################################################
 # rbenv
@@ -350,7 +350,7 @@ fi
 
 
 # pnpm
-export PNPM_HOME="/home/idachev/.local/share/pnpm"
+export PNPM_HOME="$HOME/.local/share/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
   *) export PATH="$PNPM_HOME:$PATH" ;;
@@ -358,11 +358,11 @@ esac
 # pnpm end
 
 # Added by flyctl installer
-export FLYCTL_INSTALL="/home/idachev/.fly"
+export FLYCTL_INSTALL="$HOME/.fly"
 export PATH="$FLYCTL_INSTALL/bin:$PATH"
 
 # opencode
-export PATH=/home/idachev/.opencode/bin:$PATH
+export PATH="$HOME/.opencode/bin:$PATH"
 
 # >>> grok installer >>>
 export PATH="$HOME/.grok/bin:$PATH"

@@ -2,7 +2,7 @@
 
 ###########################################################
 # Setting local gtest
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib:/home/idachev/lib/openssl/lib
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib:$HOME/lib/openssl/lib
 
 ###########################################################
 # Export vars
