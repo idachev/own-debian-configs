@@ -101,4 +101,4 @@
 	process = git-lfs filter-process
 	required = true
 [plexibits]
-	lfsmirror = /Users/idachev/Downloads/mentorano/plexibits/lfs-backup
+	lfsmirror = ~/Downloads/mentorano/plexibits/lfs-backup
