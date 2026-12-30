@@ -69,6 +69,17 @@ On a new Mac:
 4. `~/bin/mac_lid_lock.sh status` must exit 0, then close the lid once and
    check for `lid closed, lock` in the log.
 
+## Black built-in display next to an external one
+
+macOS cannot turn off only one display. `~/bin/mac_builtin_blank.sh start`
+runs `mac_builtin_blank`, built from `mac_builtin_blank.swift`, which covers the
+built-in display with a black window while an external display is connected.
+Move the pointer onto the built-in display to see it. It goes black again 5 s
+after the pointer leaves; `start 30` makes that 30 s. Without an external
+display, or with mirroring, nothing is covered. `stop` shows the display again
+and `status` tells if it runs. It is not a LaunchAgent: run `start` again after
+a login or a reboot.
+
 ## Low battery dialog
 
 `com.idachev.battery-alert` runs `mac_battery_alert.sh run`. It reads

@@ -29,3 +29,5 @@ __pycache__
 # Compiled from mac_lid_lock.c by mac_lid_lock.sh install
 /mac_lid_lock
 
+# Compiled from mac_builtin_blank.swift by mac_builtin_blank.sh start
+/mac_builtin_blank
