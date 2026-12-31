@@ -84,15 +84,12 @@
   UseHttpPath = true
 [interactive]
 	diffFilter = diff-so-fancy --patch
-
-# Работната идентичност за всичко под ~/develop/mentorano/.
-# Стои НАКРАЯ нарочно: include-ът печели над всичко зададено по-горе.
 [includeIf "gitdir:~/develop/mentorano/"]
 	path = ~/develop/mentorano/.gitconfig
-
-# Работната идентичност за всичко под ~/develop/erida-ai/.
 [includeIf "gitdir:~/develop/erida-ai/"]
 	path = ~/develop/erida-ai/.gitconfig
+[includeIf "gitdir:~/develop/personal/"]
+	path = ~/develop/personal/.gitconfig
 [init]
 	defaultBranch = master
 [filter "lfs"]

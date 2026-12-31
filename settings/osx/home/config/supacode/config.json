@@ -50,6 +50,10 @@
       "modifiers" : 12
     }
   },
+  "speechDescriptionsEnabled" : true,
+  "speechPreparationEnabled" : true,
+  "speechScreenFallbackEnabled" : true,
+  "speechSpeed" : 1.5,
   "systemNotificationsEnabled" : true,
   "terminalHibernationEnabled" : true,
   "terminalLayoutMode" : "splitPerTab",
